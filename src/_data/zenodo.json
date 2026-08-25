@@ -1,6 +1,138 @@
 [
   {
     "kind": "zenodo",
+    "zenodo_id": 22084770,
+    "title": "Material Memory, Episode Zero: Keeping Cultural Memory Alive: What Is at Stake?",
+    "published": "2019-11-11",
+    "description": "<div>\n<div>What does it take to keep recorded memory alive for use by future generations? What are the threats to our cultural record, and what is at stake if it&rsquo;s lost? In the first episode of Material Memory, we explore these issues with Charles Henry, president of the Council on Library and Information Resources. We discuss ways to address threats to cultural memory, such as climate change and the vulnerability of digital information, and how to create egalitarian access to shared knowledge.</div>\n<br>\n<div>This record contains the MP3 audio and transcript for &ldquo;Keeping Cultural Memory Alive: What Is at Stake?,&rdquo; an episode of Material Memory, a podcast of the Council on Library and Information Resources (CLIR).</div>\n</div>",
+    "creators": [
+      "Council on Library and Information Resources",
+      "Smith, Kathlin",
+      "Henry, Charles"
+    ],
+    "creator_details": [
+      {
+        "name": "Council on Library and Information Resources",
+        "orcid": "",
+        "gnd": "",
+        "affiliation": []
+      },
+      {
+        "name": "Smith, Kathlin",
+        "orcid": "",
+        "gnd": "",
+        "affiliation": []
+      },
+      {
+        "name": "Henry, Charles",
+        "orcid": "0000-0002-8671-7728",
+        "gnd": "",
+        "affiliation": []
+      }
+    ],
+    "doi": "10.5281/zenodo.22084770",
+    "keywords": [
+      "Material Memory",
+      "podcast",
+      "cultural memory",
+      "digital preservation",
+      "cultural rights",
+      "access to knowledge"
+    ],
+    "type": "report",
+    "zenodo_html": "",
+    "related_identifiers": [],
+    "license": {
+      "id": "cc-by-4.0",
+      "title": "",
+      "url": ""
+    },
+    "funders": [],
+    "communities": [
+      "clir"
+    ],
+    "links": {
+      "thumbnails": {
+        "10": "https://zenodo.org/api/iiif/record:22084770:material-memory-episode-00-keeping-cultural-memory-alive-what-is-at-stake-transcript.pdf/full/%5E10,/0/default.jpg",
+        "50": "https://zenodo.org/api/iiif/record:22084770:material-memory-episode-00-keeping-cultural-memory-alive-what-is-at-stake-transcript.pdf/full/%5E50,/0/default.jpg",
+        "100": "https://zenodo.org/api/iiif/record:22084770:material-memory-episode-00-keeping-cultural-memory-alive-what-is-at-stake-transcript.pdf/full/%5E100,/0/default.jpg",
+        "250": "https://zenodo.org/api/iiif/record:22084770:material-memory-episode-00-keeping-cultural-memory-alive-what-is-at-stake-transcript.pdf/full/%5E250,/0/default.jpg",
+        "750": "https://zenodo.org/api/iiif/record:22084770:material-memory-episode-00-keeping-cultural-memory-alive-what-is-at-stake-transcript.pdf/full/%5E750,/0/default.jpg",
+        "1200": "https://zenodo.org/api/iiif/record:22084770:material-memory-episode-00-keeping-cultural-memory-alive-what-is-at-stake-transcript.pdf/full/%5E1200,/0/default.jpg"
+      }
+    },
+    "files": [
+      {
+        "key": "material-memory-episode-00-keeping-cultural-memory-alive-what-is-at-stake.mp3",
+        "url": "https://zenodo.org/api/records/22084770/files/material-memory-episode-00-keeping-cultural-memory-alive-what-is-at-stake.mp3/content"
+      },
+      {
+        "key": "material-memory-episode-00-keeping-cultural-memory-alive-what-is-at-stake.vtt",
+        "url": "https://zenodo.org/api/records/22084770/files/material-memory-episode-00-keeping-cultural-memory-alive-what-is-at-stake.vtt/content"
+      },
+      {
+        "key": "material-memory-episode-00-keeping-cultural-memory-alive-what-is-at-stake-transcript.pdf",
+        "url": "https://zenodo.org/api/records/22084770/files/material-memory-episode-00-keeping-cultural-memory-alive-what-is-at-stake-transcript.pdf/content"
+      }
+    ]
+  },
+  {
+    "kind": "zenodo",
+    "zenodo_id": 22017996,
+    "title": "Getting Found SEO - Web Metrics & Analytics Survey",
+    "published": "2015-05",
+    "description": "<p>At a time when Internet search engines have become the default discovery layer for most users, libraries need to report that their websites and digital repositories are discoverable through those search engines as well.&nbsp;<em>The Getting Found (GF) Cookbook&nbsp;</em>provides a step-by-step video guide to help libraries measure and monitor the search engine optimization (SEO) performance of their digital repositories. The&nbsp;<em>Cookbook</em>&nbsp;includes everything necessary to implement a preconfigured Google Analytics dashboard that continuously monitors SEO performance metrics relevant to digital repositories.</p>\n<p>The&nbsp;<em>Cookbook</em> was supported by a grant from the Institute of Museum and Library Services.</p>",
+    "creators": [
+      "O'Brien, Patrick",
+      "Arlitsch, Kenning"
+    ],
+    "creator_details": [
+      {
+        "name": "O'Brien, Patrick",
+        "orcid": "",
+        "gnd": "",
+        "affiliation": []
+      },
+      {
+        "name": "Arlitsch, Kenning",
+        "orcid": "0000-0002-5919-735X",
+        "gnd": "",
+        "affiliation": []
+      }
+    ],
+    "doi": "10.5281/zenodo.22017996",
+    "keywords": [],
+    "type": "report",
+    "zenodo_html": "",
+    "related_identifiers": [],
+    "license": {
+      "id": "cc-by-4.0",
+      "title": "",
+      "url": ""
+    },
+    "funders": [],
+    "communities": [
+      "clir"
+    ],
+    "links": {
+      "thumbnails": {
+        "10": "https://zenodo.org/api/iiif/record:22017996:GF03WebMetricsAnalyticsSurveyopt.pdf/full/%5E10,/0/default.jpg",
+        "50": "https://zenodo.org/api/iiif/record:22017996:GF03WebMetricsAnalyticsSurveyopt.pdf/full/%5E50,/0/default.jpg",
+        "100": "https://zenodo.org/api/iiif/record:22017996:GF03WebMetricsAnalyticsSurveyopt.pdf/full/%5E100,/0/default.jpg",
+        "250": "https://zenodo.org/api/iiif/record:22017996:GF03WebMetricsAnalyticsSurveyopt.pdf/full/%5E250,/0/default.jpg",
+        "750": "https://zenodo.org/api/iiif/record:22017996:GF03WebMetricsAnalyticsSurveyopt.pdf/full/%5E750,/0/default.jpg",
+        "1200": "https://zenodo.org/api/iiif/record:22017996:GF03WebMetricsAnalyticsSurveyopt.pdf/full/%5E1200,/0/default.jpg"
+      }
+    },
+    "files": [
+      {
+        "key": "GF03WebMetricsAnalyticsSurveyopt.pdf",
+        "url": "https://zenodo.org/api/records/22017996/files/GF03WebMetricsAnalyticsSurveyopt.pdf/content"
+      }
+    ]
+  },
+  {
+    "kind": "zenodo",
     "zenodo_id": 19686344,
     "title": "Preserving Endangered Cultural Memory at a Time of Heightened Risk: Evaluating the Recordings at Risk Grant Program, a Shift Collective Report",
     "published": "2026-04-21",
