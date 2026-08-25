@@ -2462,6 +2462,52 @@
     z-index: 20;
   }
 
+  .lp-site-header[data-headroom="hidden"],
+  .lp-site-header[data-headroom="visible"],
+  .lp-site-header[data-headroom="pinned"] {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    transform: translateY(0);
+  }
+
+  .lp-site-header[data-headroom="hidden"] {
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-100%);
+  }
+
+  .lp-site-header:is([data-headroom="visible"], [data-headroom="pinned"]) {
+    transition: transform 200ms ease;
+  }
+
+  .lp-site-header:is([data-headroom="hidden"], [data-headroom="visible"], [data-headroom="pinned"]) .lp-topbar-inner {
+    min-height: 64px;
+    padding-block: 4px;
+  }
+
+  .lp-site-header:is([data-headroom="hidden"], [data-headroom="visible"], [data-headroom="pinned"]) .lp-brand-logo {
+    width: 88px;
+  }
+
+  .lp-site-header:is([data-headroom="hidden"], [data-headroom="visible"], [data-headroom="pinned"]) .lp-brand-section {
+    font-size: 1.35rem;
+  }
+
+  .lp-compact-mobile-search {
+    display: none;
+  }
+
+  :target {
+    scroll-margin-top: 72px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lp-site-header[data-headroom] {
+      transition: none;
+    }
+  }
+
   .lp-utility-bar {
     display: none;
   }
@@ -3386,6 +3432,40 @@
       grid-row: 1;
       align-self: center;
       justify-self: end;
+    }
+    .lp-site-header:is([data-headroom="hidden"], [data-headroom="visible"], [data-headroom="pinned"]) .lp-topbar-inner {
+      min-height: 60px;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      padding-block: 4px;
+    }
+    .lp-site-header:is([data-headroom="hidden"], [data-headroom="visible"], [data-headroom="pinned"]) .lp-brand-logo {
+      width: 78px;
+    }
+    .lp-site-header:is([data-headroom="hidden"], [data-headroom="visible"], [data-headroom="pinned"]) .lp-brand-section {
+      display: none;
+    }
+    .lp-site-header:is([data-headroom="hidden"], [data-headroom="visible"], [data-headroom="pinned"]) .lp-compact-mobile-search {
+      display: inline-flex;
+      grid-column: 2;
+      grid-row: 1;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 8px;
+      color: var(--color-clir-black);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .lp-site-header:is([data-headroom="hidden"], [data-headroom="visible"], [data-headroom="pinned"]) .lp-menu-toggle {
+      grid-column: 3;
+      width: 44px;
+      height: 44px;
+    }
+    .lp-site-header[data-menu-open="true"] .lp-topbar-inner {
+      min-height: 72px;
+    }
+    .lp-site-header[data-menu-open="true"] .lp-nav-panel {
+      grid-column: 1 / -1;
     }
     .lp-nav-panel {
       border-color: var(--color-clir-border);
