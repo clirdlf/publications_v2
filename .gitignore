@@ -6,6 +6,7 @@ dist/
 node_modules/
 .cache/
 .tmp/
+.playwright-cli
 
 *.log
 npm-debug.log*
