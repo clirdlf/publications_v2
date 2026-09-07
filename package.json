@@ -17,7 +17,7 @@
     "build:11ty": "eleventy",
     "dev:11ty": "FAST_DEV_IMAGES=1 eleventy --serve --watch --incremental",
     "build": "pnpm run build:production",
-    "build:production": "pnpm clean && pnpm fetch && pnpm redirects:map && pnpm css:build && pnpm index && pnpm build:11ty && pnpm smoke",
+    "build:production": "pnpm clean && pnpm run fetch && pnpm redirects:map && pnpm css:build && pnpm index && pnpm build:11ty && pnpm smoke",
     "build:offline": "pnpm clean && pnpm redirects:map && pnpm css:build && pnpm index && pnpm build:11ty && pnpm smoke",
     "dev": "pnpm index && pnpm css:watch & pnpm dev:11ty",
     "crawl:legacy": "node scripts/crawl-legacy-report.mjs",
