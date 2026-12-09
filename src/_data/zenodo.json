@@ -1,6 +1,61 @@
 [
   {
     "kind": "zenodo",
+    "zenodo_id": 23988640,
+    "title": "Archival Revolutions: Four Decades of Transitional Moments, 1980-2020",
+    "published": "2026-11-05",
+    "description": "<p><em><a href=\"https://www.clir.org/pubs/reports/archival-revolutions-four-decades-of-transitional-moments-1980-2020/\">Archival Revolutions: Four Decades of Transitional Moments, 1980-2020</a> </em>explores the history of the US archival enterprise at the end of the 20th and beginning of the 21st centuries, a period with extraordinary changes in technology, culture, society, and beliefs about who archivists are and what they do. Inspired by how former Society of American Archivists president David B. Gracy II advocated for improving public understanding of the work of archivists, authors Steven D. Booth and Brenda S. Gunn describe recent archivists&rsquo; perceptions of pivotal and often unacknowledged moments affecting their professional lives and identities. Using data gathered from nine focus group sessions, they explore the impact paradigmatic shifts in theory and practice have had on how archives are organized, described, and presented to the public. They conclude their report with reflections on how more recent changes make it increasingly urgent for archivists to actively drive public engagement with authentic historical documentation. This work is part of the&nbsp;<a href=\"https://www.clir.org/pocket-burgundies/\"> Pocket Burgundy</a>&nbsp;series from the Council on Library and Information Resources (CLIR).</p>",
+    "creators": [
+      "Booth, Steven D.",
+      "Gunn, Brenda S."
+    ],
+    "creator_details": [
+      {
+        "name": "Booth, Steven D.",
+        "orcid": "",
+        "gnd": "",
+        "affiliation": []
+      },
+      {
+        "name": "Gunn, Brenda S.",
+        "orcid": "",
+        "gnd": "",
+        "affiliation": []
+      }
+    ],
+    "doi": "10.5281/zenodo.23988640",
+    "keywords": [],
+    "type": "report",
+    "zenodo_html": "",
+    "related_identifiers": [],
+    "license": {
+      "id": "cc-by-4.0",
+      "title": "",
+      "url": ""
+    },
+    "funders": [],
+    "communities": [
+      "clir"
+    ],
+    "links": {
+      "thumbnails": {
+        "10": "https://zenodo.org/api/iiif/record:23988640:pub196_Archival_Revolutions.pdf/full/%5E10,/0/default.jpg",
+        "50": "https://zenodo.org/api/iiif/record:23988640:pub196_Archival_Revolutions.pdf/full/%5E50,/0/default.jpg",
+        "100": "https://zenodo.org/api/iiif/record:23988640:pub196_Archival_Revolutions.pdf/full/%5E100,/0/default.jpg",
+        "250": "https://zenodo.org/api/iiif/record:23988640:pub196_Archival_Revolutions.pdf/full/%5E250,/0/default.jpg",
+        "750": "https://zenodo.org/api/iiif/record:23988640:pub196_Archival_Revolutions.pdf/full/%5E750,/0/default.jpg",
+        "1200": "https://zenodo.org/api/iiif/record:23988640:pub196_Archival_Revolutions.pdf/full/%5E1200,/0/default.jpg"
+      }
+    },
+    "files": [
+      {
+        "key": "pub196_Archival_Revolutions.pdf",
+        "url": "https://zenodo.org/api/records/23988640/files/pub196_Archival_Revolutions.pdf/content"
+      }
+    ]
+  },
+  {
+    "kind": "zenodo",
     "zenodo_id": 22084770,
     "title": "Material Memory, Episode Zero: Keeping Cultural Memory Alive: What Is at Stake?",
     "published": "2019-11-11",
@@ -248,7 +303,7 @@
     "zenodo_id": 15978918,
     "title": "An Overview of Emulation as a Preservation Method",
     "published": "2025-07-16",
-    "description": "<div>\n<div>\n<div>\n<div>\n<div>\n<div>\n<div>\n<p>Emulation&ndash;the use of modern computer systems to run historical software&ndash;is a growing practice within libraries, archives, museums, and galleries that is essential to conserving and providing ongoing access to the digital past. Emulation makes it possible to interact with historical data and digital artifacts in ways that are more consistent with their creators&rsquo; intentions, helping contemporary users better understand how and why those artifacts were made. Increasingly, academic and cultural organizations face challenging decisions about using emulation to preserve and provide access to their collections.&nbsp;<em>An Overview of Emulation as a Preservation Method</em> introduces fundamental concepts related to emulation in practice and explains key considerations that can inform these decisions. The report also includes a review of academic literature related to emulation and suggests new avenues for potential future collaboration and exploration. Together, the conceptual overview, example use cases, and literature review provide readers new to emulation with an orientation to the current state of practice as well as an understanding of the important role of emulation in the larger field of digital preservation.</p>\n<p>The six authors of the report are members of the <a href=\"https://www.softwarepreservationnetwork.org/\">Software Preservation Network</a>&nbsp;(SPN)&nbsp;<a href=\"https://www.softwarepreservationnetwork.org/working-group/tech-infrastructure-working-group/\">Technological Infrastructure Working Group</a>. Over several years, this group has been documenting and sharing insights about emulation workflows actively employed in academic and cultural settings. Their work aims to establish best practices and inform scalable infrastructure solutions that can be broadly shared so that legacy software can become more accessible and maintainable in the future.</p>\n</div>\n</div>\n</div>\n</div>\n</div>\n</div>\n</div>",
+    "description": "<div>\n<div>\n<div>\n<div>\n<div>\n<div>\n<div>\n<p>Emulation&ndash;the use of modern computer systems to run historical software&ndash;is a growing practice within libraries, archives, museums, and galleries that is essential to conserving and providing ongoing access to the digital past. Emulation makes it possible to interact with historical data and digital artifacts in ways that are more consistent with their creators&rsquo; intentions, helping contemporary users better understand how and why those artifacts were made. Increasingly, academic and cultural organizations face challenging decisions about using emulation to preserve and provide access to their collections.&nbsp;<em>An Overview of Emulation as a Preservation Method</em> introduces fundamental concepts related to emulation in practice and explains key considerations that can inform these decisions. The report also includes a review of academic literature related to emulation and suggests new avenues for potential future collaboration and exploration. Together, the conceptual overview, example use cases, and literature review provide readers new to emulation with an orientation to the current state of practice as well as an understanding of the important role of emulation in the larger field of digital preservation.</p>\n<p>The six authors of the report are members of the <a href=\"https://www.softwarepreservationnetwork.org/\">Software Preservation Network</a>&nbsp;(SPN)&nbsp;<a href=\"https://www.softwarepreservationnetwork.org/working-group/tech-infrastructure-working-group/\">Technological Infrastructure Working Group</a>. Over several years, this group has been documenting and sharing insights about emulation workflows actively employed in academic and cultural settings. Their work aims to establish best practices and inform scalable infrastructure solutions that can be broadly shared so that legacy software can become more accessible and maintainable in the future.</p>\n<p>This work is part of the&nbsp;<a href=\"https://www.clir.org/pocket-burgundies/\"> Pocket Burgundy</a> series from the Council on Library and Information Resources (CLIR).</p>\n</div>\n</div>\n</div>\n</div>\n</div>\n</div>\n</div>",
     "creators": [
       "Kaltman, Eric",
       "Schwaid-Lindner, Winnie",
@@ -333,7 +388,7 @@
     "zenodo_id": 15225111,
     "title": "Creating Ethical Temporary Positions in Archives: Best Practices and Case Studies",
     "published": "2024-12-17",
-    "description": "<div>\n<div>\n<div>\n<div>\n<p><em>Creating Ethical Temporary Positions in Archives</em>&nbsp;reflects on the &ldquo;hidden collections&rdquo; era and the impact of the resulting proliferation in grant-funded temporary positions on the employment of archivists. The authors examine why and how cultural organizations have come to rely so heavily on contingent positions to perform core operational work. Grounded in research including a literature review, survey findings, and case studies, their report offers guidelines on how to most ethically design, hire, and administer term-limited archival positions. The report builds upon the authors' previous efforts to establish the&nbsp;<a href=\"https://osf.io/a4zc8/\">Best Practices for Archival Term Positions</a>, which was first published in 2022 and&nbsp;<a href=\"https://www2.archivists.org/groups/standards-committee/best-practices-for-archival-term-positions\">ratified by the Society for American Archivists</a> in 2023.</p>\n</div>\n</div>\n</div>\n</div>",
+    "description": "<div>\n<div>\n<div>\n<div>\n<p><em>Creating Ethical Temporary Positions in Archives</em>&nbsp;reflects on the &ldquo;hidden collections&rdquo; era and the impact of the resulting proliferation in grant-funded temporary positions on the employment of archivists. The authors examine why and how cultural organizations have come to rely so heavily on contingent positions to perform core operational work. Grounded in research including a literature review, survey findings, and case studies, their report offers guidelines on how to most ethically design, hire, and administer term-limited archival positions. The report builds upon the authors' previous efforts to establish the&nbsp;<a href=\"https://osf.io/a4zc8/\">Best Practices for Archival Term Positions</a>, which was first published in 2022 and&nbsp;<a href=\"https://www2.archivists.org/groups/standards-committee/best-practices-for-archival-term-positions\">ratified by the Society for American Archivists</a> in 2023.</p>\n<p>This work is part of the&nbsp;<a href=\"https://www.clir.org/pocket-burgundies/\"> Pocket Burgundy</a> series from the Council on Library and Information Resources (CLIR).</p>\n</div>\n</div>\n</div>\n</div>",
     "creators": [
       "Dean, Courtney",
       "Lehman, Monika",
@@ -423,7 +478,7 @@
     "zenodo_id": 15225049,
     "title": "The Story of the Modern Seed Library: A Historical Analysis of Seed Saving, Its Evolution Through the Ages, and Its Current Impact on Community, Culture, and Connection",
     "published": "2024-09-04",
-    "description": "<p>This study explores the relationship between humans and seeds, from the first agricultural societies 12,000 years ago to the modern era of centralized agribusiness corporations. Authors Jennifer K. Embree and Neyda V. Gilman argue that seeds, like any resource, have been a tool for human power, control, and development. As genetic biodiversity in plant life collapses due to climate change, Embree and Gilman offer seed libraries as a community-centered service that libraries can provide to combat food insecurity while celebrating biodiversity. Both faculty-ranked academic librarians at Binghamton University, the authors were inspired to write this publication as they worked together to launch their library&rsquo;s Sustainability Hub in 2021, which includes the campus&rsquo;s first seed library.</p>",
+    "description": "<p>This study explores the relationship between humans and seeds, from the first agricultural societies 12,000 years ago to the modern era of centralized agribusiness corporations. Authors Jennifer K. Embree and Neyda V. Gilman argue that seeds, like any resource, have been a tool for human power, control, and development. As genetic biodiversity in plant life collapses due to climate change, Embree and Gilman offer seed libraries as a community-centered service that libraries can provide to combat food insecurity while celebrating biodiversity. Both faculty-ranked academic librarians at Binghamton University, the authors were inspired to write this publication as they worked together to launch their library&rsquo;s Sustainability Hub in 2021, which includes the campus&rsquo;s first seed library.</p>\n<p>This work is part of the&nbsp;<a href=\"https://www.clir.org/pocket-burgundies/\"> Pocket Burgundy</a> series from the Council on Library and Information Resources (CLIR).</p>",
     "creators": [
       "Embree, Jennifer K.",
       "Gilman, Neyda V."
@@ -576,7 +631,7 @@
     "zenodo_id": 14622275,
     "title": "Archivist Actions, Abolitionist Futures: Reimagining Archival Practice Against Incarceration",
     "published": "2025-01-09",
-    "description": "<p>This collection of brief essays challenges long-held principles of archival practice by addressing the carceral underpinnings of the cultural professions. Contributors explore how complicity with carceral systems and the Prison Industrial Complex undermines equitable access to information and perpetuates systemic harms. Drawing from their experiences working with collections documenting the lives and creativity of incarcerated individuals, the authors reflect on how traditional archival methods often fall short of providing respectful access to these materials. The volume offers a call to action for reimagining archival work grounded in abolitionist values.</p>",
+    "description": "<p>This collection of brief essays challenges long-held principles of archival practice by addressing the carceral underpinnings of the cultural professions. Contributors explore how complicity with carceral systems and the Prison Industrial Complex undermines equitable access to information and perpetuates systemic harms. Drawing from their experiences working with collections documenting the lives and creativity of incarcerated individuals, the authors reflect on how traditional archival methods often fall short of providing respectful access to these materials. The volume offers a call to action for reimagining archival work grounded in abolitionist values.</p>\n<p>This work is part of the&nbsp;<a href=\"https://www.clir.org/pocket-burgundies/\"> Pocket Burgundy</a> series from the Council on Library and Information Resources (CLIR).</p>",
     "creators": [
       "Clemens, Alison",
       "Farrell, Jessica"
@@ -1278,7 +1333,7 @@
     "zenodo_id": 8431466,
     "title": "The Chinese Archive: A Pocket Manual",
     "published": "2023-10-10",
-    "description": "<p>&quot;The Chinese Archive: A Pocket Manual&quot; by co-authors, Yasser Ali Nasser and Matthew Wong Foreman is a pioneering guide that illuminates the current archival crisis in the People&rsquo;s Republic of China (PRC) while offering invaluable, pragmatic advice to budding scholars navigating a tumultuous era of global academic transformation. &quot;The Chinese Archive: A Pocket Manual&quot; is part of the CLIR Pocket Burgundy series which showcases succinct publications addressing a spectrum of subjects within the information and cultural heritage community.</p>",
+    "description": "<p><em>The Chinese Archive: A Pocket Manual </em>by co-authors Yasser Ali Nasser and Matthew Wong Foreman is a pioneering guide that illuminates the current archival crisis in the People&rsquo;s Republic of China (PRC) while offering invaluable, pragmatic advice to budding scholars navigating a tumultuous era of global academic transformation. This work is part of the&nbsp;<a href=\"https://www.clir.org/pocket-burgundies/\"> Pocket Burgundy</a> series from the Council on Library and Information Resources (CLIR).</p>",
     "creators": [
       "Nasser, Yasser Ali",
       "Foreman, Matthew Wong"

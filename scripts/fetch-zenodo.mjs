@@ -234,6 +234,7 @@ async function fetchPage(page, size, community, token) {
   const res = await fetch(url.toString(), {
     headers: {
       Accept: "application/json",
+      "User-Agent": "clir-publications/2.1.0 (+https://www.clir.org/)",
       ...(token ? { Authorization: `Bearer ${token}` } : {})
     }
   });
