@@ -2794,6 +2794,21 @@
     margin-top: 20px !important;
   }
 
+  .search-page-recovery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-4);
+    margin-top: var(--spacing-5);
+  }
+
+  .search-page-recovery[hidden] {
+    display: none;
+  }
+
+  .search-page-recovery .button {
+    margin-top: 0;
+  }
+
   .lp-section,
   .rp-browser-wrap {
     padding: clamp(64px, 8vw, 100px) 0;
@@ -3064,21 +3079,8 @@
 
   .lp-annual-cover .lp-media-image,
   .lp-annual-cover .lp-media-image-contain {
-    object-fit: cover;
-  }
-
-  .lp-annual-badge {
-    position: absolute;
-    top: 20px;
-    left: 0;
-    padding: 7px 12px;
-    border-radius: 0 4px 4px 0;
-    background: var(--color-clir-maroon-dark);
-    color: #fff;
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1.2;
-    text-transform: uppercase;
+    object-fit: contain;
+    background: var(--color-clir-cream-deep);
   }
 
   .lp-annual-copy {
@@ -3635,6 +3637,32 @@
       padding: var(--spacing-1);
       font-size: 0.65rem;
       letter-spacing: 0.04em;
+    }
+  }
+
+  /* Small phones: give text the thumbnail's column back below the cover. */
+  @media (max-width: 400px) {
+    .lp-latest-reports .lp-report-card {
+      display: flow-root;
+    }
+
+    .lp-latest-reports .lp-report-card .lp-media {
+      float: inline-start;
+      width: clamp(64px, 20vw, 80px);
+      margin-inline-end: var(--spacing-4);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .lp-latest-reports .lp-card-body {
+      display: block;
+    }
+
+    .lp-latest-reports .lp-card-body p {
+      margin-top: var(--spacing-2);
+    }
+
+    .lp-latest-reports .lp-card-body p:first-of-type {
+      clear: both;
     }
   }
 

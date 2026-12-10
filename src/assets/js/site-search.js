@@ -11,6 +11,8 @@
   const empty = root.querySelector("[data-search-empty]");
   const filter = root.querySelector("[data-search-filter]");
   const filterWrap = root.querySelector("[data-search-filter-wrap]");
+  const recovery = root.querySelector("[data-search-recovery]");
+  const retry = root.querySelector("[data-search-retry]");
   let docsPromise;
   let currentResults = [];
   let currentQuery = "";
@@ -73,7 +75,11 @@
           if (!response.ok) throw new Error(`Search index request failed (${response.status})`);
           return response.json();
         })
-        .then((payload) => payload.docs || []);
+        .then((payload) => payload.docs || [])
+        .catch((error) => {
+          docsPromise = undefined;
+          throw error;
+        });
     }
     return docsPromise;
   }
@@ -101,6 +107,7 @@
 
   async function run(query) {
     currentQuery = query.trim();
+    recovery.hidden = true;
     if (!currentQuery) {
       currentResults = [];
       status.textContent = "Enter a title, author, or keyword to search the collection.";
@@ -126,7 +133,8 @@
       filterWrap.hidden = currentResults.length === 0;
       renderResults();
     } catch (error) {
-      status.textContent = "Search is temporarily unavailable. Try again in a moment.";
+      status.textContent = "Search is temporarily unavailable. Try your search again or browse reports.";
+      recovery.hidden = false;
       console.error(error);
     } finally {
       root.setAttribute("aria-busy", "false");
@@ -141,6 +149,11 @@
     else url.searchParams.delete("q");
     window.history.pushState({}, "", url);
     run(query);
+  });
+
+  retry.addEventListener("click", () => {
+    input.focus();
+    form.requestSubmit();
   });
 
   filter?.addEventListener("change", renderResults);

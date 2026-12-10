@@ -31,6 +31,10 @@ permalink: search/index.html
         </select>
       </label>
     </div>
+    <div class="search-page-recovery" data-search-recovery hidden>
+      <button class="button button-secondary" type="button" data-search-retry>Try search again</button>
+      <a class="button button-secondary" href="{{ '/reports/' | url }}">Browse reports</a>
+    </div>
     <ul class="search-page-list" data-search-list></ul>
     <div class="search-page-empty" data-search-empty hidden>
       <h2>No matching publications</h2>
