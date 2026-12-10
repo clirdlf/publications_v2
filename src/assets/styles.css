@@ -4359,6 +4359,314 @@
     }
   }
 
+  /* Annual archives keep historical navigation ahead of the cover collection. */
+  .annual-hero {
+    margin-bottom: 0;
+    padding-block: var(--spacing-5);
+  }
+
+  .annual-hero h1 {
+    margin-bottom: var(--spacing-3);
+    letter-spacing: -0.03em;
+  }
+
+  .annual-hero .lp-hero-inner > p {
+    margin: 0;
+    max-width: 75ch;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .annual-intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2) var(--spacing-5);
+  }
+
+  .annual-history summary,
+  .annual-all-reports,
+  .annual-details {
+    min-height: 44px;
+    padding-block: var(--spacing-2);
+    color: var(--color-clir-maroon);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .annual-history summary {
+    cursor: pointer;
+  }
+
+  .annual-history[open] {
+    flex-basis: 100%;
+  }
+
+  .annual-history p {
+    margin: var(--spacing-2) 0 var(--spacing-4);
+    max-width: 75ch;
+    line-height: 1.6;
+  }
+
+  .annual-all-reports,
+  .annual-details {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .annual-archive {
+    padding-block: var(--spacing-5) var(--spacing-7);
+  }
+
+  .annual-archive [hidden] {
+    display: none !important;
+  }
+
+  .annual-archive-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--spacing-4) var(--spacing-6);
+  }
+
+  .annual-archive h2 {
+    margin: 0 0 var(--spacing-2);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .annual-order,
+  .annual-status {
+    margin: 0;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+  }
+
+  .annual-controls {
+    display: grid;
+    min-width: min(440px, 100%);
+    gap: var(--spacing-2);
+  }
+
+  .annual-controls label {
+    font-weight: 600;
+  }
+
+  .annual-search-row {
+    display: flex;
+    gap: var(--spacing-2);
+  }
+
+  .annual-search-row input {
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    padding: var(--spacing-2) var(--spacing-3);
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    font-size: 1rem;
+  }
+
+  .annual-clear {
+    min-height: 44px;
+    padding-inline: var(--spacing-3);
+    color: var(--color-clir-maroon);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+  }
+
+  .annual-search-row input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+
+  .annual-status {
+    margin-block: var(--spacing-3);
+  }
+
+  .annual-decades {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: var(--spacing-2);
+    margin-bottom: var(--spacing-6);
+  }
+
+  .annual-decades a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-1);
+    min-height: 44px;
+    padding: var(--spacing-2);
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-clir-maroon);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .annual-decade {
+    margin-bottom: var(--spacing-7);
+    scroll-margin-top: var(--spacing-5);
+  }
+
+  .annual-decade > h3 {
+    margin: 0 0 var(--spacing-4);
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .annual-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .annual-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .annual-cover {
+    display: grid;
+    place-items: center;
+    height: 220px;
+    margin: var(--spacing-3) var(--spacing-3) 0;
+    background: var(--color-clir-cream);
+  }
+
+  .annual-cover picture,
+  .annual-cover-image {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+
+  .annual-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: start;
+    padding: var(--spacing-4) var(--spacing-5);
+    gap: var(--spacing-2);
+  }
+
+  .annual-card-body h4 {
+    margin: 0;
+    color: var(--color-clir-black);
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .annual-card-body h4 a {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .annual-card-body p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .annual-card-body .annual-period {
+    color: var(--color-clir-black);
+    font-weight: 600;
+  }
+
+  .annual-date,
+  .annual-record-id {
+    font-size: 0.875rem;
+  }
+
+  .annual-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2) var(--spacing-4);
+    padding-top: var(--spacing-2);
+    margin-top: auto;
+  }
+
+  .annual-empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-4);
+    padding: var(--spacing-5);
+    border: 1px solid var(--color-control-border);
+    background: var(--color-surface);
+  }
+
+  .annual-empty p {
+    flex-basis: 100%;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .annual-empty > a:not(.button) {
+    color: var(--color-clir-maroon);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1000px) {
+    .annual-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .annual-decades {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .annual-controls {
+      width: 100%;
+    }
+
+    .annual-search-row {
+      flex-wrap: wrap;
+    }
+
+    .annual-search-row input {
+      width: 100%;
+    }
+
+    .annual-decades a {
+      flex-direction: column;
+      gap: 0;
+      font-size: 0.875rem;
+    }
+
+    .annual-decades a > span {
+      font-size: 0.75rem;
+    }
+
+    .annual-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .annual-cover {
+      height: 180px;
+    }
+
+    .annual-card-body {
+      padding-inline: var(--spacing-4);
+    }
+  }
+
   /* Report records prioritize identity, files, and source context before citation. */
   .report-record [hidden] {
     display: none !important;

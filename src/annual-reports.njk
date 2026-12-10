@@ -5,69 +5,100 @@ permalink: "/annual-reports/"
 description: Explore CLIR's annual reports collection.
 navPage: reports
 ---
-{% set annualReportItems = reports | annualReports %}
 
-
-<section class="lp-hero">
+<section class="lp-hero annual-hero">
   <div class="lp-container lp-hero-inner">
-    <p class="eyebrow">Featured collection</p>
     <h1>Annual Reports</h1>
-    <p>
-      CLIR traces its roots to 1956, when the Council on Library Resources (CLR) was founded to
-      help libraries respond to long-term challenges in access, stewardship, and scholarship.
-      In 1997, CLR and the Commission on Preservation and Access merged to form CLIR, broadening
-      that mission for a networked and digital research environment.
-    </p>
-    {# <p>
-      This collection highlights annual reports from across that history, including records tagged
-      <code>series:annual-report</code> and legacy items with "Annual Report" in the title.
-    </p> #}
-    <p><a class="button button-primary" href="{{ '/reports/' | url }}">View all reports</a></p>
-  </div>
-</section>
-
-<section class="lp-section lp-section-alt">
-  <div class="lp-container">
-    {# <p class="rp-status">{{ reports.length }} annual report{% if reports.length != 1 %}s{% endif %} found.</p> #}
-    <div class="lp-grid lp-grid-reports">
-      {% for report in annualReportItems %}
-        {% set authors = "" %}
-        {% if report.creators and report.creators.length %}
-          {% set authors = report.creators | join(", ") %}
-        {% endif %}
-        {% set thumbnail = report.links and report.links.thumbnails and (report.links.thumbnails["250"] or report.links.thumbnails["100"]) %}
-        <article class="lp-card lp-report-card">
-          <div class="lp-media lp-media-report{{ (loop.index0 % 4) + 1 }}">
-            {% if thumbnail %}
-              {% image thumbnail, "Cover image for " + report.title, "(max-width: 760px) 100vw, 220px", [220, 440, 660], "lp-media-image lp-media-image-contain" %}
-            {% else %}
-              <span class="cover-fallback-mark">CLIR</span>
-              <span class="cover-fallback-type">Annual report</span>
-            {% endif %}
-            <span class="lp-year-badge">{{ report.published | yearOffset(-1) }}</span>
-          </div>
-          <div class="lp-card-body">
-            <h3>{{ report.title }}</h3>
-            <p>
-              {% if report.creators and report.creators.length %}
-                {{ authors }}
-              {% else %}
-                Unknown author
-              {% endif %}
-            </p>
-            <p>{{ report.published | isoDate }}</p>
-
-            <a class="button button-secondary" href="{{ report.files[0].url }}">Read</a>
-          </div>
-        </article>
-      {% else %}
-        <article class="lp-card rp-card">
-          <div class="lp-card-body">
-            <h3>No annual reports found.</h3>
-            <p>No records currently match this collection.</p>
-          </div>
-        </article>
-      {% endfor %}
+    <p>Explore annual reports from CLIR and its predecessor organizations. Jump to a decade or find a reporting year below.</p>
+    <div class="annual-intro-actions">
+      <details class="annual-history">
+        <summary>About this collection</summary>
+        <p>
+          CLIR traces its roots to 1956, when the Council on Library Resources (CLR) was founded to
+          help libraries respond to long-term challenges in access, stewardship, and scholarship.
+          In 1997, CLR and the Commission on Preservation and Access merged to form CLIR, broadening
+          that mission for a networked and digital research environment.
+        </p>
+      </details>
+      <a class="annual-all-reports" href="{{ '/reports/' | url }}">All reports</a>
     </div>
   </div>
 </section>
+
+<section class="lp-section lp-section-alt annual-archive" data-annual-browser>
+  <div class="lp-container">
+    <div class="annual-archive-heading">
+      <div>
+        <h2>Browse annual reports</h2>
+        <p class="annual-order">Grouped by record date, newest first.</p>
+      </div>
+      {% if annualArchive.cards.length %}
+        <div class="annual-controls" data-annual-controls hidden>
+          <label for="annual-search">Find a year, title, or creator</label>
+          <div class="annual-search-row">
+            <input id="annual-search" type="search" placeholder="e.g. 1982 or preservation" data-annual-search>
+            <button type="button" class="annual-clear" data-annual-clear>Clear search</button>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+    <p class="annual-status" data-annual-status aria-live="polite">{{ annualArchive.cards.length }} records.</p>
+
+    {% if annualArchive.cards.length %}
+      <nav class="annual-decades" aria-label="Decades by record date">
+        {% for decade in annualArchive.decades %}
+          <a href="#{{ decade.id }}" data-annual-link data-decade="{{ decade.year or 'undated' }}">
+            {{ decade.label }} <span>(<span data-annual-count>{{ decade.cards.length }}</span><span class="sr-only"> records</span>)</span>
+          </a>
+        {% endfor %}
+      </nav>
+
+      <div class="annual-empty" data-annual-empty hidden>
+        <p>No annual reports match your search. Try a different year, title, or creator.</p>
+        <button type="button" class="button button-secondary" data-annual-empty-clear>Clear search</button>
+        <a href="{{ '/reports/' | url }}">Browse all reports</a>
+      </div>
+
+      {% for decade in annualArchive.decades %}
+        <section class="annual-decade" id="{{ decade.id }}" aria-labelledby="{{ decade.id }}-heading" data-annual-group data-decade="{{ decade.year or 'undated' }}">
+          <h3 id="{{ decade.id }}-heading">{{ decade.label }}{% if decade.year %} records{% endif %}</h3>
+          <div class="lp-grid annual-grid">
+            {% for report in decade.cards %}
+              <article class="lp-card annual-card" data-annual-card data-search="{{ report.searchText }}" data-record-id="{{ report.zenodo_id }}">
+                <div class="annual-cover">
+                  {% if report.thumbnail250 %}
+                    {% image report.thumbnail250, "Cover image for " + report.title, "(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 360px", [220, 440, 660], "annual-cover-image" %}
+                  {% else %}<span class="cover-fallback-mark" aria-hidden="true">CLIR</span>{% endif %}
+                </div>
+                <div class="annual-card-body">
+                  <h4><a href="{{ report.detailPath | url }}">{{ report.title }}{% if report.duplicateRecordIds.length > 1 %}<span class="sr-only">, repository record {{ report.zenodo_id }}</span>{% endif %}</a></h4>
+                  {% if report.reportingPeriod %}<p class="annual-period">Reporting {% if '–' in report.reportingPeriod %}period{% else %}year{% endif %}: {{ report.reportingPeriod }}</p>{% endif %}
+                  {% if report.creators and report.creators.length %}<p>{{ report.creators | naturalCreators }}</p>{% endif %}
+                  {% if report.publishedLabel %}<p class="annual-date">{{ report.dateLabel }}: <time datetime="{{ report.published | isoDate }}">{{ report.publishedLabel }}</time></p>{% endif %}
+                  {% if report.duplicateRecordIds.length > 1 %}
+                    <p class="annual-record-id">Multiple records for this period. Repository record {{ report.zenodo_id }}.</p>
+                  {% endif %}
+                  <div class="annual-card-actions">
+                    {% if report.files.length == 1 %}
+                      <a class="button button-secondary" href="{{ report.files[0].url }}" aria-label="Read {{ report.formats[0] }}: {{ report.title }}{% if report.duplicateRecordIds.length > 1 %}, record {{ report.zenodo_id }}{% endif %}">Read {{ report.formats[0] }}</a>
+                    {% elif report.files.length > 1 %}
+                      <a class="button button-secondary" href="{{ report.detailPath | url }}#files" aria-label="View {{ report.files.length }} files for {{ report.title }}{% if report.duplicateRecordIds.length > 1 %}, record {{ report.zenodo_id }}{% endif %}">View {{ report.files.length }} files</a>
+                    {% endif %}
+                    <a class="annual-details" href="{{ report.detailPath | url }}" aria-label="View report details: {{ report.title }}{% if report.duplicateRecordIds.length > 1 %}, record {{ report.zenodo_id }}{% endif %}">View details</a>
+                  </div>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    {% else %}
+      <div class="annual-empty">
+        <p>Annual reports are currently unavailable.</p>
+        <a class="button button-secondary" href="{{ '/reports/' | url }}">Browse all reports</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<script src="{{ '/assets/js/annual-reports.js' | url }}" defer></script>
