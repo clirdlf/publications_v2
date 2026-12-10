@@ -66,6 +66,20 @@ describe("isLegacyDeposit", () => {
 });
 
 describe("reportCards", () => {
+  it("lists only verified file formats without inventing a missing PDF", () => {
+    const [files, missing] = reportCards([
+      { files: [
+        { key: "report.pdf", url: "https://example.test/report.pdf" },
+        { key: "another.PDF", url: "https://example.test/another.PDF" },
+        { key: "report.html", url: "/reports/read/" },
+        { key: "missing.zip", url: "" },
+      ] },
+      { files: [] },
+    ]);
+    expect(files.formats).toEqual(["PDF", "HTML"]);
+    expect(missing.formats).toEqual([]);
+  });
+
   it("prepares report browser fields without mutating source records", () => {
     const source = [{
       zenodo_id: 42,

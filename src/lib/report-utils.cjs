@@ -37,6 +37,9 @@ function reportCards(records) {
       detailPath: `/reports/zenodo-${report?.zenodo_id}/`,
       searchableText: normalizeWhitespace(`${report?.title || ""} ${authors} ${summaryText}`),
       summary: snippet(summaryText, 190),
+      formats: [...new Set((Array.isArray(report?.files) ? report.files : [])
+        .filter((file) => typeof file?.url === "string" && file.url.trim())
+        .map((file) => fileType(file.key || file.url)))],
       thumbnail250,
       thumbnail750: thumbnails["750"] || thumbnail250,
     };
@@ -50,4 +53,4 @@ module.exports = {
   reportCards,
 };
 const { richTextToPlainText } = require("./content-utils.cjs");
-const { normalizeWhitespace, snippet } = require("./template-utils.cjs");
+const { fileType, normalizeWhitespace, snippet } = require("./template-utils.cjs");

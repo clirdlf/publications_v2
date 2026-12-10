@@ -1,22 +1,22 @@
 ---
 layout: base.njk
 title: Reports - CLIR Publications
-description: Browse CLIR reports by title, author, category, and publication date.
+description: Browse and search CLIR reports by title, author, summary, and publication date.
 navPage: reports
 reportsBrowser: true
 ---
-<section class="lp-hero">
+<section class="lp-hero rp-discovery-hero">
   <div class="lp-container lp-hero-inner">
     {# <p class="eyebrow mb-3">Reports library</p> #}
     <h1>CLIR Reports</h1>
     <p>
       CLIR commissions and develops research on digital libraries and archives, research practices and data, memory organizations, and preserving information as a public good.
     </p>
-    <p><a class="button button-primary" href="{{ '/annual-reports/' | url }}">Explore our annual reports</a></p>
+    <p><a class="rp-annual-link" href="{{ '/annual-reports/' | url }}">Explore our annual reports</a></p>
   </div>
 </section>
 
-<section class="rp-browser-wrap">
+<section class="rp-browser-wrap rp-discovery-browser">
   <div class="lp-container" data-reports-browser>
     <details class="rp-filter-panel" data-reports-filter-panel open>
       <summary>Search and sort</summary>
@@ -119,6 +119,10 @@ reportsBrowser: true
               </div>
             </dl>
             <p class="rp-summary">{{ report.summary or "No summary available." }}</p>
+            {% if report.formats.length %}
+              <p class="rp-formats"><span class="sr-only">Available formats: </span>{{ report.formats | join(" · ") }}</p>
+            {% endif %}
+            <a class="rp-record-link" href="{{ report.detailPath | url }}">View report<span class="sr-only">: {{ report.title }}</span></a>
           </div>
         </li>
       {% endfor %}
@@ -126,11 +130,11 @@ reportsBrowser: true
 
     <div class="rp-empty" data-reports-empty hidden>
       <h2>No matching reports</h2>
-      <p>Try a broader search, choose another category, or clear your filters.</p>
+      <p>Try fewer words, use a broader search term, or clear your search.</p>
       <button type="button" data-reports-empty-clear>Reset search and filters</button>
     </div>
 
-    <nav class="rp-pagination" aria-label="Reports pages">
+    <nav class="rp-pagination" aria-label="Reports pages" data-reports-pagination>
       <button type="button" data-reports-prev>Previous</button>
       <p data-reports-page>Page 1 of 1</p>
       <div class="rp-page-numbers" data-reports-pages></div>

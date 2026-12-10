@@ -4327,6 +4327,100 @@
     line-height: 1.55;
   }
 
+  /* Report discovery takes priority over the introductory collection copy. */
+  .rp-discovery-hero {
+    margin-bottom: 0;
+    padding-block: var(--spacing-7);
+  }
+
+  .rp-discovery-hero .lp-hero-inner > p {
+    margin-bottom: var(--spacing-4);
+  }
+
+  .rp-discovery-hero .lp-hero-inner > p:last-child {
+    margin-bottom: 0;
+  }
+
+  .rp-annual-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-clir-maroon);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .rp-discovery-browser {
+    padding-top: var(--spacing-6);
+  }
+
+  .rp-pagination[hidden] {
+    display: none;
+  }
+
+  .rp-formats {
+    margin-block: var(--spacing-2) 0;
+    color: var(--color-clir-maroon);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .rp-record-link {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-clir-maroon);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 760px) {
+    .rp-discovery-hero {
+      padding-block: var(--spacing-6);
+    }
+
+    .rp-discovery-browser {
+      padding-top: var(--spacing-5);
+    }
+
+    .rp-discovery-browser .rp-controls {
+      grid-template-columns: minmax(0, 2fr) minmax(72px, 1fr);
+      gap: var(--spacing-4);
+    }
+
+    .rp-discovery-browser .rp-control-search {
+      grid-column: 1 / -1;
+    }
+
+    .rp-card-with-cover {
+      display: flow-root;
+    }
+
+    .rp-card-with-cover .rp-card-cover {
+      float: inline-start;
+      width: 72px;
+      margin-inline-end: var(--spacing-4);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .rp-card-with-cover .rp-card-content {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    .rp-card-with-cover h2 {
+      font-size: clamp(1.25rem, 5vw, 1.5rem);
+      line-height: 1.25;
+    }
+
+    .rp-card-with-cover .rp-meta {
+      clear: both;
+      padding-top: var(--spacing-2);
+    }
+  }
+
   .back-to-top {
     position: fixed;
     right: max(20px, env(safe-area-inset-right));

@@ -17,12 +17,14 @@
   const emptyState = root.querySelector("[data-reports-empty]");
   const emptyClearBtn = root.querySelector("[data-reports-empty-clear]");
   const activeFilters = root.querySelector("[data-reports-active-filters]");
-  const filterPanel = root.querySelector("[data-reports-filter-panel]");
+  const pagination = root.querySelector("[data-reports-pagination]");
 
   if (!list) return;
 
   const cards = [...list.querySelectorAll("[data-report-card]")];
   const DEFAULT_PAGE_SIZE = 12;
+  let searchTimer;
+  let categoryTimer;
 
   const state = {
     query: "",
@@ -83,9 +85,9 @@
     const page = Number.parseInt(params.get("page") || "1", 10);
     const pageSize = Number.parseInt(params.get("size") || `${DEFAULT_PAGE_SIZE}`, 10);
 
-    if (query) state.query = query;
+    state.query = query;
     state.category = categorySelect ? category || "all" : "all";
-    if (["newest", "oldest", "title-asc", "title-desc"].includes(sort)) state.sort = sort;
+    state.sort = ["newest", "oldest", "title-asc", "title-desc"].includes(sort) ? sort : "newest";
     state.page = Number.isFinite(page) && page > 0 ? page : 1;
     state.pageSize = [12, 24, 48].includes(pageSize) ? pageSize : DEFAULT_PAGE_SIZE;
   };
@@ -101,7 +103,8 @@
     if (pageSizeSelect) pageSizeSelect.value = String(state.pageSize);
   };
 
-  const updateUrl = () => {
+  const updateUrl = (historyMode) => {
+    if (historyMode === "none") return;
     const params = new URLSearchParams();
     if (state.query) params.set("q", state.query);
     if (state.category !== "all") params.set("category", state.category);
@@ -111,7 +114,9 @@
 
     const query = params.toString();
     const nextUrl = query ? `${window.location.pathname}?${query}` : window.location.pathname;
-    window.history.replaceState({}, "", nextUrl);
+    if (nextUrl !== `${window.location.pathname}${window.location.search}`) {
+      window.history[historyMode === "push" ? "pushState" : "replaceState"]({}, "", nextUrl);
+    }
   };
 
   const categoryMatches = (card) => {
@@ -147,7 +152,7 @@
     return sorted;
   };
 
-  const render = () => {
+  const render = ({ history = "replace" } = {}) => {
     const filtered = cards.filter((card) => categoryMatches(card) && queryMatches(card));
     const sorted = sortCards(filtered);
 
@@ -167,11 +172,14 @@
 
     if (status) {
       const plural = total === 1 ? "report" : "reports";
-      status.textContent = `${total} ${plural} found`;
+      status.textContent = total === 0
+        ? "0 reports found"
+        : `Showing ${start + 1}–${Math.min(end, total)} of ${total} ${plural} · Page ${state.page} of ${totalPages}`;
     }
 
     if (list) list.hidden = total === 0;
     if (emptyState) emptyState.hidden = total !== 0;
+    if (pagination) pagination.hidden = totalPages <= 1;
 
     const hasFilters = Boolean(state.query || state.category !== "all");
     if (clearBtn) clearBtn.hidden = !hasFilters;
@@ -190,13 +198,13 @@
         state.query = "";
         if (searchInput) searchInput.value = "";
         resetPage();
-        render();
+        render({ history: "push" });
       });
       if (state.category !== "all") addChip(`Category: ${categorySelect?.value || state.category}`, () => {
         state.category = "all";
         if (categorySelect) categorySelect.value = "";
         resetPage();
-        render();
+        render({ history: "push" });
       });
     }
 
@@ -227,7 +235,7 @@
       });
     }
 
-    updateUrl();
+    updateUrl(history);
   };
 
   const resetPage = () => {
@@ -245,7 +253,7 @@
 
   const goToPage = (page) => {
     state.page = page;
-    render();
+    render({ history: "push" });
     focusResults();
   };
 
@@ -255,7 +263,7 @@
     state.page = 1;
     if (searchInput) searchInput.value = "";
     if (categorySelect) categorySelect.value = "";
-    render();
+    render({ history: "push" });
     searchInput?.focus();
   };
 
@@ -264,7 +272,6 @@
   syncControls();
   render();
 
-  let searchTimer;
   searchInput?.addEventListener("input", () => {
     window.clearTimeout(searchTimer);
     searchTimer = window.setTimeout(() => {
@@ -283,7 +290,6 @@
     render();
   };
 
-  let categoryTimer;
   categorySelect?.addEventListener("input", () => {
     window.clearTimeout(categoryTimer);
     categoryTimer = window.setTimeout(() => applyCategoryInput(), 120);
@@ -293,14 +299,14 @@
   sortSelect?.addEventListener("change", () => {
     state.sort = sortSelect.value;
     resetPage();
-    render();
+    render({ history: "push" });
   });
 
   pageSizeSelect?.addEventListener("change", () => {
     const size = Number.parseInt(pageSizeSelect.value, 10);
     state.pageSize = [12, 24, 48].includes(size) ? size : DEFAULT_PAGE_SIZE;
     resetPage();
-    render();
+    render({ history: "push" });
   });
 
   prevBtn?.addEventListener("click", () => {
@@ -315,10 +321,11 @@
   clearBtn?.addEventListener("click", clearFilters);
   emptyClearBtn?.addEventListener("click", clearFilters);
 
-  const mobileQuery = window.matchMedia("(max-width: 760px)");
-  const syncFilterPanel = () => {
-    if (filterPanel) filterPanel.open = !mobileQuery.matches;
-  };
-  syncFilterPanel();
-  mobileQuery.addEventListener("change", syncFilterPanel);
+  window.addEventListener("popstate", () => {
+    window.clearTimeout(searchTimer);
+    window.clearTimeout(categoryTimer);
+    readUrlState();
+    syncControls();
+    render({ history: "none" });
+  });
 })();
