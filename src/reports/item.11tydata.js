@@ -1,4 +1,5 @@
 const { richTextToPlainText } = require("../lib/content-utils.cjs");
+const { reportLicense } = require("../lib/report-presentation.cjs");
 
 function compact(value) {
   if (Array.isArray(value)) {
@@ -134,7 +135,7 @@ module.exports = {
               contentUrl: primaryFile,
             }
           : null,
-        license: item?.license?.url || "",
+        license: reportLicense(item?.license)?.url || "",
         citation: related,
         keywords: Array.isArray(item?.keywords) ? item.keywords : [],
       });

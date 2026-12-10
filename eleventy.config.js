@@ -4,6 +4,8 @@ const fs = require("fs");
 const Image = require("@11ty/eleventy-img");
 const { isAnnualReport, isLegacyDeposit } = require("./src/lib/report-utils.cjs");
 const { videoDescriptionBlocks } = require("./src/lib/media-utils.cjs");
+const { reportCitations } = require("./src/lib/report-citation.cjs");
+const { sanitizeReportDescription, reportLicense } = require("./src/lib/report-presentation.cjs");
 const {
   hasSubstantiveDescription,
   richTextToPlainText,
@@ -32,6 +34,7 @@ const FAST_DEV_IMAGES =
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.setNunjucksEnvironmentOptions({ autoescape: true });
+  eleventyConfig.ignores.add("src/lib/**");
 
   function escapeAttribute(value) {
     return String(value)
@@ -174,6 +177,11 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("normalizeWhitespace", normalizeWhitespace);
   eleventyConfig.addFilter("snippet", snippet);
   eleventyConfig.addFilter("videoDescriptionBlocks", videoDescriptionBlocks);
+  eleventyConfig.addFilter("reportCitations", reportCitations);
+  eleventyConfig.addFilter("sanitizeReportDescription", sanitizeReportDescription);
+  eleventyConfig.addFilter("reportLicense", reportLicense);
+  eleventyConfig.addFilter("fileFormats", (files) => [...new Set((Array.isArray(files) ? files : [])
+    .map((file) => fileType(file.key || file.url)))]);
 
   eleventyConfig.addFilter("json", (value) => {
     return scriptSafeJson(value);

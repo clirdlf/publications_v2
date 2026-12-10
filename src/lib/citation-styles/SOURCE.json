@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/citation-style-language/styles",
+  "commit": "df0f8b62d64dccc09ccf4ce1a315ebd5c475310b",
+  "files": [
+    "chicago-author-date.csl",
+    "modern-language-association.csl",
+    "harvard-cite-them-right.csl"
+  ]
+}

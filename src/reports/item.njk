@@ -13,17 +13,10 @@ eleventyComputed:
 {% set hasDescription = item.description | hasSubstantiveDescription %}
 {% set legacyDeposit = item | isLegacyDeposit %}
 {% set sparseHero = item | hasSparseHero %}
-{% set citationSource = {
-  title: item.title,
-  published: item.published,
-  creators: item.creators,
-  creator_details: item.creator_details,
-  doi: item.doi,
-  url: item.zenodo_html or (item.doi and ("https://doi.org/" + item.doi)),
-  publisher: "Council on Library and Information Resources"
-} %}
+{% set citations = item | reportCitations %}
+{% set rights = item.license | reportLicense %}
 
-<article class="item-view lp-container">
+<article class="item-view lp-container report-record">
   <nav class="item-breadcrumb pt-4" aria-label="Breadcrumb">
     <a href="{{ '/' | url }}">Home</a><span aria-hidden="true">/</span>
     <a href="{{ '/reports/' | url }}">Reports</a><span aria-hidden="true">/</span>
@@ -47,7 +40,6 @@ eleventyComputed:
     </div>
 
     <div class="item-summary">
-      <p class="item-kicker">Publication</p>
       <h1>{{ item.title }}</h1>
 
       <dl class="item-meta">
@@ -60,7 +52,15 @@ eleventyComputed:
         {% if item.creators and item.creators.length %}
           <div>
             <dt>Creators</dt>
-            <dd>{{ item.creators | naturalCreators }}</dd>
+            <dd>
+              {% if item.creators.length > 6 %}
+                <p>{{ item.creators.slice(0, 3) | naturalCreators }}</p>
+                <details class="report-creators">
+                  <summary>View all {{ item.creators.length }} creators</summary>
+                  <ul>{% for creator in item.creators %}<li>{{ [creator] | naturalCreators }}</li>{% endfor %}</ul>
+                </details>
+              {% else %}{{ item.creators | naturalCreators }}{% endif %}
+            </dd>
           </div>
         {% endif %}
       </dl>
@@ -73,13 +73,43 @@ eleventyComputed:
           <a class="button button-secondary item-btn-alt" href="{{ item.zenodo_html }}">View on Zenodo</a>
         {% endif %}
       </div>
+      {% if item.files and item.files.length > 1 %}
+        <a class="report-files-link" href="#files">View all {{ item.files.length }} files ({{ item.files | fileFormats | join(", ") }})</a>
+      {% endif %}
     </div>
+  </section>
+
+  {% if hasDescription %}
+    <section class="item-panel item-about">
+      <h2>About this report</h2>
+      <div class="item-description">{{ item.description | sanitizeReportDescription | safe }}</div>
+    </section>
+  {% endif %}
+
+  <section class="item-panel report-files" id="files" aria-labelledby="report-files-heading">
+    <h2 id="report-files-heading">Files and reuse</h2>
+    {% if item.files and item.files.length %}
+      <ul class="item-files">
+        {% for f in item.files %}
+          <li class="item-file-row">
+            <span class="item-file-type" aria-hidden="true">{{ f.key | fileType }}</span>
+            <span class="item-file-name"><span class="sr-only">File name: </span>{{ f.key }}</span>
+            <a class="item-file-download" href="{{ f.url }}">Download <span class="sr-only">{{ f.key }}</span></a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}<p class="item-empty">No files attached to this record.</p>{% endif %}
+    <p class="report-license">
+      <strong>Publication license:</strong>
+      {% if rights %}
+        {% if rights.url %}<a href="{{ rights.url }}" rel="license">{{ rights.label }}</a>{% else %}{{ rights.label }}{% endif %}
+      {% else %}License information is not available in this record.{% endif %}
+    </p>
   </section>
 
   <section class="item-panel item-citation-panel" data-citation-root>
     <div class="item-citation-heading">
       <div>
-        <p class="item-section-kicker">Reference</p>
         <h2>Cite this report</h2>
         {% if item.doi %}
           <p class="item-doi"><span>DOI</span> <a target="_blank" rel="noopener noreferrer" href="https://doi.org/{{ item.doi }}">{{ item.doi }}</a></p>
@@ -87,7 +117,7 @@ eleventyComputed:
       </div>
     </div>
     <div class="item-citation-layout">
-      <div class="item-citation-controls">
+      <div class="item-citation-controls" data-citation-controls hidden>
         <label for="citation-style-{{ item.zenodo_id }}">Citation format</label>
         <select id="citation-style-{{ item.zenodo_id }}" data-citation-style>
           <option value="chicago" selected>Chicago</option>
@@ -98,8 +128,8 @@ eleventyComputed:
       </div>
       <div>
         <div class="item-citation-output-row">
-          <p class="item-citation-output" data-citation-output>Loading citation…</p>
-          <button type="button" class="item-citation-copy" data-citation-copy aria-label="Copy citation" title="Copy citation">
+          <p class="item-citation-output" data-citation-output>{{ citations.chicago.text }}</p>
+          <button type="button" class="item-citation-copy" data-citation-copy aria-label="Copy citation" title="Copy citation" hidden>
             <svg class="item-citation-copy-icon item-citation-copy-icon-default" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M16 1H6C4.9 1 4 1.9 4 3V15H6V3H16V1ZM19 5H10C8.9 5 8 5.9 8 7V21C8 22.1 8.9 23 10 23H19C20.1 23 21 22.1 21 21V7C21 5.9 20.1 5 19 5ZM19 21H10V7H19V21Z" fill="currentColor"/>
             </svg>
@@ -109,52 +139,14 @@ eleventyComputed:
             <span class="item-citation-copy-label">Copy citation</span>
           </button>
         </div>
-        <p class="item-citation-status" data-citation-status aria-live="polite"></p>
+        <p class="item-citation-status" data-citation-status aria-live="polite">{% if citations.chicago.basic %}Basic citation; check style requirements.{% endif %}</p>
       </div>
     </div>
-    <script type="application/json" data-citation-source>{{ citationSource | json | safe }}</script>
+    <script type="application/json" data-citation-source>{{ citations | json | safe }}</script>
     {% if legacyDeposit %}
       <p class="item-citation-note">Citation dates are generated from the available repository metadata; the original publication date may differ.</p>
     {% endif %}
   </section>
-
-  {% if hasDescription %}
-    <section class="item-panel item-about">
-      <h2>About</h2>
-      <p class="item-description">{{ item.description | stripHtml }}</p>
-    </section>
-  {% endif %}
-
-  {% if item.files and item.files.length == 1 %}
-    <section class="item-document-details mb-4" aria-labelledby="document-details-heading">
-      <h2 id="document-details-heading">Document details</h2>
-      <ul class="item-files">
-        <li class="item-file-row">
-          <span class="item-file-type" aria-hidden="true">{{ item.files[0].key | fileType }}</span>
-          <span class="item-file-name"><span class="sr-only">File name: </span>{{ item.files[0].key }}</span>
-        </li>
-      </ul>
-    </section>
-  {% else %}
-    <section class="item-panel mb-4">
-      <h2>Files</h2>
-      {% if item.files and item.files.length %}
-      <ul class="item-files">
-        {% for f in item.files %}
-          <li class="item-file-row">
-            <span class="item-file-type" aria-hidden="true">{{ f.key | fileType }}</span>
-            <span class="item-file-name"><span class="sr-only">File name: </span>{{ f.key }}</span>
-            {% if item.files.length > 1 %}
-              <a class="item-file-download" href="{{ f.url }}">Download <span class="sr-only">{{ f.key }}</span></a>
-            {% endif %}
-          </li>
-        {% endfor %}
-      </ul>
-      {% else %}
-        <p class="item-empty">No files attached.</p>
-      {% endif %}
-    </section>
-  {% endif %}
 
   <a class="item-back-link mb-5" href="{{ '/reports/' | url }}">← Back to all reports</a>
 </article>
