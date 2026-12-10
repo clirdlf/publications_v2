@@ -1,11 +1,11 @@
 ---
 layout: base.njk
 ---
-<section class="lp-hero">
+<section class="lp-hero lp-home-hero">
     <div class="lp-container lp-hero-inner">
         <p class="eyebrow">Council on Library and Information Resources</p>
         <h1>Explore Our Publications</h1>
-        <p>Reports and media for people who collect, curate, preserve, and use information.</p>
+        <p>Discover and download open access reports, with related media for libraries, archives, and research communities.</p>
 
         <form
             class="lp-searchbar"
@@ -31,29 +31,29 @@ layout: base.njk
     </div>
 </section>
 
-<section class="lp-section lp-section-alt">
+<section class="lp-section lp-section-alt lp-latest-reports">
     <div class="lp-container">
         <p class="eyebrow pb-3">New and noteworthy</p>
         <h2>Latest Reports</h2>
         <div class="lp-grid lp-grid-reports">
             {% for report in latestReports %}
                 <article class="lp-card lp-report-card">
-                    <div class="lp-media lp-media-report{{ loop.index }}">
+                    <a
+                        class="lp-media lp-report-cover lp-media-report{{ loop.index }}"
+                        href="{{ ('/reports/zenodo-' + report.zenodo_id + '/') | url }}"
+                        aria-label="View report: {{ report.title }}"
+                    >
                         {% if report.thumbnail750 %}
-                            {% set reportImageAlt %}
-                                Cover image of the CLIR report "{{ report.title }}"{% if report.creators and report.creators.length %} by {{ report.creators | join(", ") }}
-                            {% endif %}
-                            {% if report.published %}, published {{ report.published | year }}
-                            {% endif %}.
-                    {% endset %}
-                            {% image report.thumbnail750, reportImageAlt | trim, "(max-width: 760px) 100vw, 220px", [220, 440, 660], "lp-media-image lp-media-image-contain" %}
+                            {% image report.thumbnail750, "", "(max-width: 760px) 88px, 220px", [88, 176, 220, 440, 660], "lp-media-image lp-media-image-contain" %}
                         {% endif %}
-                        <span class="lp-year-badge">{{ report.published | year }}</span>
-                    </div>
+                        <span class="lp-year-badge" aria-hidden="true">{{ report.published | year }}</span>
+                    </a>
                     <div class="lp-card-body">
                         <h3><a href="{{ ('/reports/zenodo-' + report.zenodo_id + '/') | url }}">{{ report.title }}</a></h3>
                         <p>{{ report.creators | join(", ") }}</p>
-                        <p>{{ report.published | isoDate }}</p>
+                        {% if report.published %}
+                            <p>Published <time datetime="{{ report.published | isoDate }}">{{ report.published | prettyDate }}</time></p>
+                        {% endif %}
                         <a class="button button-secondary" href="{{ ('/reports/zenodo-' + report.zenodo_id + '/') | url }}">Read more</a>
                     </div>
                 </article>
@@ -171,7 +171,9 @@ layout: base.njk
                         </div>
                         <div class="lp-annual-copy">
                             <p>{{ report.title }}</p>
-                            <p>{{ report.published | yearOffset(-1) }}</p>
+                            {% if report.published %}
+                                <p>Published <time datetime="{{ report.published | isoDate }}">{{ report.published | prettyDate }}</time></p>
+                            {% endif %}
                         </div>
                     </a>
                 {% endfor %}
