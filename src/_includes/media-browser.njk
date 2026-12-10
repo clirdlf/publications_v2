@@ -1,7 +1,7 @@
-{% macro mediaBrowserHeader(heading, searchLabel, archiveNote = "") %}
+{% macro mediaBrowserHeader(heading, searchLabel, archiveNote = "", showKicker = true) %}
   <div class="media-collection-heading">
     <div>
-      <p class="eyebrow pb-3">Browse the collection</p>
+      {% if showKicker %}<p class="eyebrow pb-3">Browse the collection</p>{% endif %}
       <h2>{{ heading }}</h2>
     </div>
     <div class="media-controls">
@@ -13,6 +13,15 @@
   <p class="mb-3 media-results-status" data-media-status aria-live="polite"></p>
 {% endmacro %}
 
-{% macro mediaBrowserEmpty(message) %}
-  <div class="media-empty" data-media-empty hidden>{{ message }}</div>
+{% macro mediaBrowserEmpty(message, recoverable = false, itemName = "episode", archiveUrl = "") %}
+  <div class="media-empty" data-media-empty hidden>
+    {% if recoverable %}
+      <p>{{ message }}</p>
+      <p>Try a broader term or clear your search to see all {{ itemName }}s.</p>
+      <button class="button button-secondary" type="button" data-media-clear>Clear search</button>
+      {% if archiveUrl %}<p class="media-empty-archive"><a href="{{ archiveUrl }}" target="_blank" rel="noopener noreferrer">Browse the complete YouTube archive<span class="sr-only"> (opens in a new tab)</span></a></p>{% endif %}
+    {% else %}
+      {{ message }}
+    {% endif %}
+  </div>
 {% endmacro %}

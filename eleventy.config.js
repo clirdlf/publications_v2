@@ -3,6 +3,7 @@ const path = require("path");
 const fs = require("fs");
 const Image = require("@11ty/eleventy-img");
 const { isAnnualReport, isLegacyDeposit } = require("./src/lib/report-utils.cjs");
+const { videoDescriptionBlocks } = require("./src/lib/media-utils.cjs");
 const {
   hasSubstantiveDescription,
   richTextToPlainText,
@@ -172,6 +173,7 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter("normalizeWhitespace", normalizeWhitespace);
   eleventyConfig.addFilter("snippet", snippet);
+  eleventyConfig.addFilter("videoDescriptionBlocks", videoDescriptionBlocks);
 
   eleventyConfig.addFilter("json", (value) => {
     return scriptSafeJson(value);

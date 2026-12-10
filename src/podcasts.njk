@@ -7,52 +7,59 @@ navPage: podcasts
 ---
 {% from "media-browser.njk" import mediaBrowserHeader, mediaBrowserEmpty %}
 
-<section class="lp-hero">
-  <div class="lp-container lp-hero-inner">
-    <h1>Podcasts</h1>
-    <p>
+<section class="lp-hero podcasts-hero">
+  <div class="lp-container podcasts-intro">
+    {% if podcastCards.length and podcastCards[0].image %}
+      <div class="podcasts-show-art">
+        {% image podcastCards[0].image, "Material Memory podcast artwork", "(max-width: 760px) 80px, 128px", [128, 256], "podcasts-art-image", "eager" %}
+      </div>
+    {% endif %}
+    <div class="podcasts-intro-copy">
+      <h1>Podcasts</h1>
+      <p class="podcasts-show-title">Material Memory</p>
+    </div>
+    <div class="podcasts-intro-actions">
+      <details class="podcasts-about">
+        <summary>About the podcast</summary>
+        <p>
       Material Memory explores the effects of our changing environment—from digital technologies to the climate crisis—on our ability to access the record of our shared humanity, and the critical role that libraries, archives, museums, and other public institutions play in keeping cultural memory alive.
-    </p>
-    <p><a class="button button-primary" href="https://pod.link/1488667989" target="_blank" rel="noopener noreferrer">Listen to the Material Memory</a></p>
+        </p>
+      </details>
+      <a class="podcasts-app-link" href="https://pod.link/1488667989" target="_blank" rel="noopener noreferrer" aria-label="Listen in your podcast app (opens a new tab)">
+        Listen in your podcast app
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M8 5h11v11M19 5 5 19" /></svg>
+      </a>
+    </div>
   </div>
-
 </section>
 
-<section class="lp-section lp-section-alt lp-section-audio">
-  <div class="lp-container" data-media-browser>
-    {{ mediaBrowserHeader("Explore the episodes", "Search episodes") }}
-    <div class="lp-grid lp-grid-reports">
+<section class="lp-section lp-section-alt lp-section-audio podcasts-collection">
+  <div class="lp-container" data-media-browser data-media-item-name="episode">
+    {{ mediaBrowserHeader("Explore the episodes", "Search episodes", "", false) }}
+    <div class="lp-grid podcast-episodes">
       {% for episode in podcastCards %}
-        <article class="lp-card lp-media-card lp-podcast-card" data-media-item data-title="{{ episode.title }}" data-description="{{ episode.summary }}" data-date="{{ episode.date }}">
-          {% if episode.image %}
-            <div class="lp-media">
-              {% image episode.image, "Cover art for " + episode.title, "(max-width: 760px) 100vw, 300px", [300, 600], "lp-media-image" %}
-            </div>
-          {% endif %}
-          <div class="lp-card-body">
+        <article class="podcast-episode" data-media-item data-title="{{ episode.title }}" data-description="{{ episode.searchableDescription }}" data-date="{{ episode.date }}">
+          <div class="podcast-episode-copy">
             <h3><a href="{{ episode.detailPath | url }}">{{ episode.title }}</a></h3>
-            <p class="lp-podcast-meta">
+            <p class="podcast-episode-meta">
               <time datetime="{{ episode.date }}">{{ episode.publishedLabel }}</time>{% if episode.season %}<span>Season {{ episode.season }}{% if episode.episode %}, episode {{ episode.episode }}{% endif %}</span>{% endif %}{% if episode.duration %}<span>{{ episode.duration }}</span>{% endif %}
             </p>
             {% if episode.summary %}<p>{{ episode.summary }}</p>{% endif %}
+          </div>
+          <div class="podcast-episode-actions">
             {% if episode.enclosureUrl %}
               <audio controls preload="none" class="lp-podcast-player" aria-label="Play {{ episode.title }}">
                 <source src="{{ episode.enclosureUrl }}" type="{{ episode.enclosureType or 'audio/mpeg' }}" />
                 Your browser does not support the audio player.
               </audio>
             {% endif %}
-            <a class="button button-secondary button-compact" href="{{ episode.detailPath | url }}">Episode details{% if episode.transcriptUrl %} and transcript{% endif %}</a>
+            <a class="podcast-episode-link" href="{{ episode.detailPath | url }}">Episode details{% if episode.transcriptUrl %} and transcript{% endif %}<span class="sr-only">: {{ episode.title }}</span></a>
           </div>
         </article>
       {% else %}
-        <article class="lp-card rp-card">
-          <div class="lp-card-body">
-            <h3>No podcast episodes found.</h3>
-            <p>No episodes are currently available.</p>
-          </div>
-        </article>
+        <p>No podcast episodes are currently available.</p>
       {% endfor %}
     </div>
-    {{ mediaBrowserEmpty("No episodes match your search.") }}
+    {% if podcastCards.length %}{{ mediaBrowserEmpty("No episodes match your search.", true) }}{% endif %}
   </div>
 </section>

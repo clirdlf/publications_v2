@@ -7,43 +7,42 @@ navPage: videos
 ---
 {% from "media-browser.njk" import mediaBrowserHeader, mediaBrowserEmpty %}
 
-<section class="lp-hero">
+<section class="lp-hero videos-hero">
   <div class="lp-container lp-hero-inner">
     <h1>Videos</h1>
     <p>Watch talks, webinars, conference sessions, special events, and grant information sessions from across CLIR and DLF programs and communities.</p>
-    <p><a class="button button-primary" href="https://www.youtube.com/@DLFCLIR" target="_blank" rel="noopener noreferrer">Visit the YouTube channel</a></p>
+    <p><a class="videos-archive-link" href="https://www.youtube.com/@DLFCLIR" target="_blank" rel="noopener noreferrer">Browse the complete YouTube archive<span class="sr-only"> (opens in a new tab)</span></a></p>
   </div>
 </section>
 
-<section class="lp-section lp-section-alt">
-  <div class="lp-container" data-media-browser>
-    {{ mediaBrowserHeader("Watch recent videos", "Search videos", "Watch recent talks, webinars, and conversations from CLIR and the Digital Library Federation. Visit YouTube for the complete archive.") }}
-    <div class="lp-grid lp-grid-reports">
+<section class="lp-section lp-section-alt videos-collection">
+  <div class="lp-container" data-media-browser data-media-item-name="video">
+    {{ mediaBrowserHeader("Recent videos", "Search recent videos", "", false) }}
+    <div class="lp-grid lp-grid-reports video-cards">
       {% for video in videoCards %}
-        <article class="lp-card lp-media-card" data-media-item data-title="{{ video.title }}" data-description="{{ video.summary }}" data-date="{{ video.date }}">
-          <a class="lp-media-link" href="{{ video.detailPath | url }}" aria-label="View details for {{ video.title }}">
-            <div class="lp-media lp-media-play">
-              {% if video.thumbnail %}
-                {% image video.thumbnail, "", "(max-width: 760px) 100vw, 300px", [320, 640, 960], "lp-media-image" %}
-              {% endif %}
+        <article class="lp-card lp-media-card video-card" data-media-item data-title="{{ video.title }}" data-description="{{ video.searchableDescription }}" data-date="{{ video.date }}">
+          <div class="video-card-header">
+            {% if video.thumbnail %}
+              <a class="lp-media-link" href="{{ video.detailPath | url }}#video-player" aria-label="Watch {{ video.title }}">
+                <div class="lp-media">
+                  {% image video.thumbnail, "", "(max-width: 600px) 96px, (max-width: 1000px) 45vw, 400px", [192, 400, 800], "lp-media-image" %}
+                </div>
+              </a>
+            {% endif %}
+            <div class="video-card-heading">
+              <h3><a href="{{ video.detailPath | url }}#video-player">{{ video.title }}</a></h3>
+              {% if video.date %}<p class="video-published">Published <time datetime="{{ video.date }}">{{ video.publishedLabel }}</time></p>{% endif %}
             </div>
-          </a>
-          <div class="lp-card-body">
-            <h3><a href="{{ video.detailPath | url }}">{{ video.title }}</a></h3>
-            {% if video.date %}<p class="lp-podcast-meta"><time datetime="{{ video.date }}">{{ video.publishedLabel }}</time></p>{% endif %}
+          </div>
+          <div class="video-card-body">
             {% if video.summary %}<p>{{ video.summary }}</p>{% endif %}
-            <a class="button button-secondary button-compact" href="{{ video.detailPath | url }}">Video details</a>
+            <a class="video-watch-link" href="{{ video.detailPath | url }}#video-player">Watch video<span class="sr-only">: {{ video.title }}</span></a>
           </div>
         </article>
       {% else %}
-        <article class="lp-card rp-card">
-          <div class="lp-card-body">
-            <h3>No videos found.</h3>
-            <p>No videos are currently available.</p>
-          </div>
-        </article>
+        <p>No recent videos are currently available. <a href="https://www.youtube.com/@DLFCLIR">Browse the complete YouTube archive</a>.</p>
       {% endfor %}
     </div>
-    {{ mediaBrowserEmpty("No videos match your search.") }}
+    {% if videoCards.length %}{{ mediaBrowserEmpty("No recent videos match your search.", true, "video", "https://www.youtube.com/@DLFCLIR") }}{% endif %}
   </div>
 </section>
